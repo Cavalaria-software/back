@@ -1,0 +1,3046 @@
+openapi: 3.0.3
+info:
+  title: Cavalaria API
+  version: 1.0.0
+  description: Documentação oficial da API do sistema Cavalaria.
+paths:
+  /api/accounts/area/caseiro/:
+    get:
+      operationId: accounts_area_caseiro_retrieve
+      tags:
+      - accounts
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          description: No response body
+  /api/accounts/area/gestor/:
+    get:
+      operationId: accounts_area_gestor_retrieve
+      tags:
+      - accounts
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          description: No response body
+  /api/accounts/area/treinador/:
+    get:
+      operationId: accounts_area_treinador_retrieve
+      tags:
+      - accounts
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          description: No response body
+  /api/accounts/area/veterinario/:
+    get:
+      operationId: accounts_area_veterinario_retrieve
+      tags:
+      - accounts
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          description: No response body
+  /api/accounts/login/:
+    post:
+      operationId: accounts_login_create
+      description: |-
+        Takes a set of user credentials and returns an access and refresh JSON web
+        token pair to prove the authentication of those credentials.
+      tags:
+      - accounts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPairRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPairRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPairRequest'
+        required: true
+      security:
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenObtainPair'
+          description: ''
+  /api/accounts/logouth/:
+    post:
+      operationId: accounts_logouth_create
+      tags:
+      - accounts
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          description: No response body
+  /api/accounts/refresh/:
+    post:
+      operationId: accounts_refresh_create
+      description: |-
+        Takes a refresh type JSON web token and returns an access type JSON web
+        token if the refresh token is valid.
+      tags:
+      - accounts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequest'
+        required: true
+      security:
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenRefresh'
+          description: ''
+  /api/accounts/registrar/:
+    post:
+      operationId: accounts_registrar_create
+      tags:
+      - accounts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegistrarUsuarioRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RegistrarUsuarioRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RegistrarUsuarioRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegistrarUsuario'
+          description: ''
+  /api/agenda/criar/:
+    post:
+      operationId: agenda_criar_create
+      tags:
+      - agenda
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EventoRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/EventoRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/EventoRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Evento'
+          description: ''
+  /api/agenda/listar/:
+    get:
+      operationId: agenda_listar_list
+      tags:
+      - agenda
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Evento'
+          description: ''
+  /api/cadastro/:
+    get:
+      operationId: cadastro_list
+      tags:
+      - cadastro
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Animal'
+          description: ''
+    post:
+      operationId: cadastro_create
+      tags:
+      - cadastro
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AnimalRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AnimalRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AnimalRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Animal'
+          description: ''
+  /api/catalogo/:
+    get:
+      operationId: catalogo_retrieve
+      tags:
+      - catalogo
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          description: No response body
+  /api/empresas/cadastrar/:
+    post:
+      operationId: empresas_cadastrar_create
+      tags:
+      - empresas
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          description: No response body
+  /api/financas/categorias/:
+    get:
+      operationId: financas_categorias_list
+      tags:
+      - financas
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CategoriaFinanceira'
+          description: ''
+    post:
+      operationId: financas_categorias_create
+      tags:
+      - financas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoriaFinanceiraRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CategoriaFinanceiraRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CategoriaFinanceiraRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoriaFinanceira'
+          description: ''
+  /api/financas/categorias/{id}/:
+    get:
+      operationId: financas_categorias_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - financas
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoriaFinanceira'
+          description: ''
+    put:
+      operationId: financas_categorias_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - financas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoriaFinanceiraRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CategoriaFinanceiraRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CategoriaFinanceiraRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoriaFinanceira'
+          description: ''
+    patch:
+      operationId: financas_categorias_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - financas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCategoriaFinanceiraRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCategoriaFinanceiraRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCategoriaFinanceiraRequest'
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoriaFinanceira'
+          description: ''
+    delete:
+      operationId: financas_categorias_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - financas
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '204':
+          description: No response body
+  /api/financas/lancamentos/:
+    get:
+      operationId: financas_lancamentos_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - financas
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/LancamentoFinanceiro'
+          description: ''
+    post:
+      operationId: financas_lancamentos_create
+      tags:
+      - financas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LancamentoFinanceiroRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LancamentoFinanceiroRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LancamentoFinanceiroRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LancamentoFinanceiro'
+          description: ''
+  /api/financas/lancamentos/{id}/:
+    get:
+      operationId: financas_lancamentos_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - financas
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LancamentoFinanceiro'
+          description: ''
+    put:
+      operationId: financas_lancamentos_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - financas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LancamentoFinanceiroRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LancamentoFinanceiroRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LancamentoFinanceiroRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LancamentoFinanceiro'
+          description: ''
+    patch:
+      operationId: financas_lancamentos_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - financas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedLancamentoFinanceiroRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedLancamentoFinanceiroRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedLancamentoFinanceiroRequest'
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LancamentoFinanceiro'
+          description: ''
+    delete:
+      operationId: financas_lancamentos_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - financas
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '204':
+          description: No response body
+  /api/financas/relatorios/:
+    get:
+      operationId: financas_relatorios_list
+      tags:
+      - financas
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RelatorioFinanceiro'
+          description: ''
+  /api/financas/relatorios/{id}/:
+    get:
+      operationId: financas_relatorios_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        required: true
+      tags:
+      - financas
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RelatorioFinanceiro'
+          description: ''
+  /api/financas/relatorios/gerar/:
+    post:
+      operationId: financas_relatorios_gerar_create
+      tags:
+      - financas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RelatorioFinanceiroRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RelatorioFinanceiroRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RelatorioFinanceiroRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RelatorioFinanceiro'
+          description: ''
+  /api/perfil-cavalo/{id}/:
+    get:
+      operationId: perfil_cavalo_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - perfil-cavalo
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Animal'
+          description: ''
+    put:
+      operationId: perfil_cavalo_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - perfil-cavalo
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AnimalRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AnimalRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AnimalRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Animal'
+          description: ''
+    patch:
+      operationId: perfil_cavalo_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - perfil-cavalo
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAnimalRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAnimalRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAnimalRequest'
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Animal'
+          description: ''
+  /api/saude/consulta/:
+    get:
+      operationId: saude_consulta_list
+      tags:
+      - saude
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Consulta'
+          description: ''
+    post:
+      operationId: saude_consulta_create
+      tags:
+      - saude
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConsultaRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ConsultaRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ConsultaRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Consulta'
+          description: ''
+  /api/saude/consulta/{id}/:
+    get:
+      operationId: saude_consulta_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this consulta.
+        required: true
+      tags:
+      - saude
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Consulta'
+          description: ''
+    put:
+      operationId: saude_consulta_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this consulta.
+        required: true
+      tags:
+      - saude
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConsultaRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ConsultaRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ConsultaRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Consulta'
+          description: ''
+    patch:
+      operationId: saude_consulta_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this consulta.
+        required: true
+      tags:
+      - saude
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedConsultaRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedConsultaRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedConsultaRequest'
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Consulta'
+          description: ''
+    delete:
+      operationId: saude_consulta_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this consulta.
+        required: true
+      tags:
+      - saude
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '204':
+          description: No response body
+  /api/saude/exame/:
+    get:
+      operationId: saude_exame_list
+      tags:
+      - saude
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Exame'
+          description: ''
+    post:
+      operationId: saude_exame_create
+      tags:
+      - saude
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExameRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ExameRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ExameRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Exame'
+          description: ''
+  /api/saude/exame/{id}/:
+    get:
+      operationId: saude_exame_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this exame.
+        required: true
+      tags:
+      - saude
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Exame'
+          description: ''
+    put:
+      operationId: saude_exame_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this exame.
+        required: true
+      tags:
+      - saude
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExameRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ExameRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ExameRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Exame'
+          description: ''
+    patch:
+      operationId: saude_exame_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this exame.
+        required: true
+      tags:
+      - saude
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedExameRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedExameRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedExameRequest'
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Exame'
+          description: ''
+    delete:
+      operationId: saude_exame_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this exame.
+        required: true
+      tags:
+      - saude
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '204':
+          description: No response body
+  /api/saude/historico/:
+    get:
+      operationId: saude_historico_list
+      tags:
+      - saude
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/HistoricoClinico'
+          description: ''
+    post:
+      operationId: saude_historico_create
+      tags:
+      - saude
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HistoricoClinicoRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/HistoricoClinicoRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/HistoricoClinicoRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HistoricoClinico'
+          description: ''
+  /api/saude/historico/{id}/:
+    get:
+      operationId: saude_historico_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this historico clinico.
+        required: true
+      tags:
+      - saude
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HistoricoClinico'
+          description: ''
+    put:
+      operationId: saude_historico_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this historico clinico.
+        required: true
+      tags:
+      - saude
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HistoricoClinicoRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/HistoricoClinicoRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/HistoricoClinicoRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HistoricoClinico'
+          description: ''
+    patch:
+      operationId: saude_historico_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this historico clinico.
+        required: true
+      tags:
+      - saude
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedHistoricoClinicoRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedHistoricoClinicoRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedHistoricoClinicoRequest'
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HistoricoClinico'
+          description: ''
+    delete:
+      operationId: saude_historico_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this historico clinico.
+        required: true
+      tags:
+      - saude
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '204':
+          description: No response body
+  /api/saude/prescricao/:
+    get:
+      operationId: saude_prescricao_list
+      tags:
+      - saude
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Prescricao'
+          description: ''
+    post:
+      operationId: saude_prescricao_create
+      tags:
+      - saude
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PrescricaoRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PrescricaoRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PrescricaoRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Prescricao'
+          description: ''
+  /api/saude/prescricao/{id}/:
+    get:
+      operationId: saude_prescricao_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this prescricao.
+        required: true
+      tags:
+      - saude
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Prescricao'
+          description: ''
+    put:
+      operationId: saude_prescricao_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this prescricao.
+        required: true
+      tags:
+      - saude
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PrescricaoRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PrescricaoRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PrescricaoRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Prescricao'
+          description: ''
+    patch:
+      operationId: saude_prescricao_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this prescricao.
+        required: true
+      tags:
+      - saude
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedPrescricaoRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedPrescricaoRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedPrescricaoRequest'
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Prescricao'
+          description: ''
+    delete:
+      operationId: saude_prescricao_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this prescricao.
+        required: true
+      tags:
+      - saude
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '204':
+          description: No response body
+  /api/saude/procedimento/:
+    get:
+      operationId: saude_procedimento_list
+      tags:
+      - saude
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Procedimento'
+          description: ''
+    post:
+      operationId: saude_procedimento_create
+      tags:
+      - saude
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProcedimentoRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProcedimentoRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProcedimentoRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Procedimento'
+          description: ''
+  /api/saude/procedimento/{id}/:
+    get:
+      operationId: saude_procedimento_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this procedimento.
+        required: true
+      tags:
+      - saude
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Procedimento'
+          description: ''
+    put:
+      operationId: saude_procedimento_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this procedimento.
+        required: true
+      tags:
+      - saude
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProcedimentoRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProcedimentoRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProcedimentoRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Procedimento'
+          description: ''
+    patch:
+      operationId: saude_procedimento_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this procedimento.
+        required: true
+      tags:
+      - saude
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedProcedimentoRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedProcedimentoRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedProcedimentoRequest'
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Procedimento'
+          description: ''
+    delete:
+      operationId: saude_procedimento_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this procedimento.
+        required: true
+      tags:
+      - saude
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '204':
+          description: No response body
+  /api/saude/vacina/:
+    get:
+      operationId: saude_vacina_list
+      tags:
+      - saude
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Vacina'
+          description: ''
+    post:
+      operationId: saude_vacina_create
+      tags:
+      - saude
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VacinaRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/VacinaRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/VacinaRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vacina'
+          description: ''
+  /api/saude/vacina/{id}/:
+    get:
+      operationId: saude_vacina_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this vacina.
+        required: true
+      tags:
+      - saude
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vacina'
+          description: ''
+    put:
+      operationId: saude_vacina_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this vacina.
+        required: true
+      tags:
+      - saude
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VacinaRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/VacinaRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/VacinaRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vacina'
+          description: ''
+    patch:
+      operationId: saude_vacina_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this vacina.
+        required: true
+      tags:
+      - saude
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedVacinaRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedVacinaRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedVacinaRequest'
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vacina'
+          description: ''
+    delete:
+      operationId: saude_vacina_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this vacina.
+        required: true
+      tags:
+      - saude
+      security:
+      - jwtAuth: []
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '204':
+          description: No response body
+  /api/token/:
+    post:
+      operationId: token_create
+      description: |-
+        Takes a set of user credentials and returns an access and refresh JSON web
+        token pair to prove the authentication of those credentials.
+      tags:
+      - token
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPairRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPairRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPairRequest'
+        required: true
+      security:
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenObtainPair'
+          description: ''
+  /api/token/refresh/:
+    post:
+      operationId: token_refresh_create
+      description: |-
+        Takes a refresh type JSON web token and returns an access type JSON web
+        token if the refresh token is valid.
+      tags:
+      - token
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequest'
+        required: true
+      security:
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenRefresh'
+          description: ''
+  /api/token/verify/:
+    post:
+      operationId: token_verify_create
+      description: |-
+        Takes a token and indicates if it is valid.  This view provides no
+        information about a token's fitness for a particular use.
+      tags:
+      - token
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenVerifyRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenVerifyRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenVerifyRequest'
+        required: true
+      security:
+      - type: http
+        scheme: bearer
+        barerFormat: JWT
+      responses:
+        '200':
+          description: No response body
+components:
+  schemas:
+    Animal:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nome:
+          type: string
+          maxLength: 100
+        data_nascimento:
+          type: string
+          format: date
+        genero:
+          $ref: '#/components/schemas/GeneroEnum'
+        raca:
+          type: string
+          maxLength: 50
+        pelagem:
+          type: string
+          maxLength: 50
+        foto:
+          type: string
+          format: uri
+          nullable: true
+        status_saude:
+          $ref: '#/components/schemas/StatusSaudeEnum'
+        peso:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          nullable: true
+        altura:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          nullable: true
+        observacoes_veterinarias:
+          type: string
+          nullable: true
+        status_treinamento:
+          $ref: '#/components/schemas/StatusTreinamentoEnum'
+        nivel_treinamento:
+          $ref: '#/components/schemas/NivelTreinamentoEnum'
+        tipo_treinamento:
+          type: string
+          maxLength: 50
+        categoria:
+          type: string
+          maxLength: 50
+        finalidade:
+          type: string
+          maxLength: 50
+        resultados_competicoes:
+          type: string
+          nullable: true
+        nota_tecnica:
+          type: string
+          nullable: true
+        data_entrada:
+          type: string
+          format: date
+          nullable: true
+        data_saida:
+          type: string
+          format: date
+          nullable: true
+        observacoes:
+          type: string
+          nullable: true
+        imagem_extra:
+          type: string
+          format: uri
+          nullable: true
+        video:
+          type: string
+          format: uri
+          nullable: true
+        status:
+          $ref: '#/components/schemas/StatusEnum'
+        usuario_responsavel:
+          type: integer
+      required:
+      - categoria
+      - data_nascimento
+      - finalidade
+      - genero
+      - id
+      - nivel_treinamento
+      - nome
+      - pelagem
+      - raca
+      - status
+      - status_saude
+      - status_treinamento
+      - tipo_treinamento
+      - usuario_responsavel
+    AnimalRequest:
+      type: object
+      properties:
+        nome:
+          type: string
+          minLength: 1
+          maxLength: 100
+        data_nascimento:
+          type: string
+          format: date
+        genero:
+          $ref: '#/components/schemas/GeneroEnum'
+        raca:
+          type: string
+          minLength: 1
+          maxLength: 50
+        pelagem:
+          type: string
+          minLength: 1
+          maxLength: 50
+        foto:
+          type: string
+          format: binary
+          nullable: true
+        status_saude:
+          $ref: '#/components/schemas/StatusSaudeEnum'
+        peso:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          nullable: true
+        altura:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          nullable: true
+        observacoes_veterinarias:
+          type: string
+          nullable: true
+        status_treinamento:
+          $ref: '#/components/schemas/StatusTreinamentoEnum'
+        nivel_treinamento:
+          $ref: '#/components/schemas/NivelTreinamentoEnum'
+        tipo_treinamento:
+          type: string
+          minLength: 1
+          maxLength: 50
+        categoria:
+          type: string
+          minLength: 1
+          maxLength: 50
+        finalidade:
+          type: string
+          minLength: 1
+          maxLength: 50
+        resultados_competicoes:
+          type: string
+          nullable: true
+        nota_tecnica:
+          type: string
+          nullable: true
+        data_entrada:
+          type: string
+          format: date
+          nullable: true
+        data_saida:
+          type: string
+          format: date
+          nullable: true
+        observacoes:
+          type: string
+          nullable: true
+        imagem_extra:
+          type: string
+          format: binary
+          nullable: true
+        video:
+          type: string
+          format: binary
+          nullable: true
+        status:
+          $ref: '#/components/schemas/StatusEnum'
+        usuario_responsavel:
+          type: integer
+      required:
+      - categoria
+      - data_nascimento
+      - finalidade
+      - genero
+      - nivel_treinamento
+      - nome
+      - pelagem
+      - raca
+      - status
+      - status_saude
+      - status_treinamento
+      - tipo_treinamento
+      - usuario_responsavel
+    BlankEnum:
+      enum:
+      - ''
+    CategoriaFinanceira:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nome:
+          type: string
+          maxLength: 100
+        tipo:
+          $ref: '#/components/schemas/TipoEnum'
+        criado_em:
+          type: string
+          format: date-time
+          readOnly: true
+        empresa:
+          type: integer
+          readOnly: true
+      required:
+      - criado_em
+      - empresa
+      - id
+      - nome
+      - tipo
+    CategoriaFinanceiraRequest:
+      type: object
+      properties:
+        nome:
+          type: string
+          minLength: 1
+          maxLength: 100
+        tipo:
+          $ref: '#/components/schemas/TipoEnum'
+      required:
+      - nome
+      - tipo
+    Consulta:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        data:
+          type: string
+          format: date
+        motivo:
+          type: string
+          maxLength: 255
+        diagnostico:
+          type: string
+        tratamento:
+          type: string
+        animal:
+          type: integer
+        empresa:
+          type: integer
+        veterinario:
+          type: integer
+          nullable: true
+      required:
+      - animal
+      - data
+      - diagnostico
+      - empresa
+      - id
+      - motivo
+    ConsultaRequest:
+      type: object
+      properties:
+        data:
+          type: string
+          format: date
+        motivo:
+          type: string
+          minLength: 1
+          maxLength: 255
+        diagnostico:
+          type: string
+          minLength: 1
+        tratamento:
+          type: string
+        animal:
+          type: integer
+        empresa:
+          type: integer
+        veterinario:
+          type: integer
+          nullable: true
+      required:
+      - animal
+      - data
+      - diagnostico
+      - empresa
+      - motivo
+    Evento:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        titulo:
+          type: string
+          maxLength: 200
+        descricao:
+          type: string
+          nullable: true
+        tipo_evento:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/TipoEventoEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        data_inicio:
+          type: string
+          format: date
+        data_fim:
+          type: string
+          format: date
+          nullable: true
+        hora_inicio:
+          type: string
+          format: time
+        hora_fim:
+          type: string
+          format: time
+          nullable: true
+        local:
+          type: string
+          nullable: true
+          maxLength: 200
+        criado_em:
+          type: string
+          format: date-time
+          readOnly: true
+        atualizado_em:
+          type: string
+          format: date-time
+          readOnly: true
+        criado_por:
+          type: integer
+          readOnly: true
+        empresa:
+          type: integer
+          readOnly: true
+      required:
+      - atualizado_em
+      - criado_em
+      - criado_por
+      - data_inicio
+      - empresa
+      - hora_inicio
+      - id
+      - titulo
+    EventoRequest:
+      type: object
+      properties:
+        titulo:
+          type: string
+          minLength: 1
+          maxLength: 200
+        descricao:
+          type: string
+          nullable: true
+        tipo_evento:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/TipoEventoEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        data_inicio:
+          type: string
+          format: date
+        data_fim:
+          type: string
+          format: date
+          nullable: true
+        hora_inicio:
+          type: string
+          format: time
+        hora_fim:
+          type: string
+          format: time
+          nullable: true
+        local:
+          type: string
+          nullable: true
+          maxLength: 200
+      required:
+      - data_inicio
+      - hora_inicio
+      - titulo
+    Exame:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        tipo:
+          type: string
+          maxLength: 100
+        data_coleta:
+          type: string
+          format: date
+        data_resultado_esperado:
+          type: string
+          format: date
+        resultado:
+          type: string
+          nullable: true
+        arquivo_resultado:
+          type: string
+          format: uri
+          nullable: true
+        animal:
+          type: integer
+        empresa:
+          type: integer
+        veterinario:
+          type: integer
+          nullable: true
+      required:
+      - animal
+      - data_coleta
+      - data_resultado_esperado
+      - empresa
+      - id
+      - tipo
+    ExameRequest:
+      type: object
+      properties:
+        tipo:
+          type: string
+          minLength: 1
+          maxLength: 100
+        data_coleta:
+          type: string
+          format: date
+        data_resultado_esperado:
+          type: string
+          format: date
+        resultado:
+          type: string
+          nullable: true
+        arquivo_resultado:
+          type: string
+          format: binary
+          nullable: true
+        animal:
+          type: integer
+        empresa:
+          type: integer
+        veterinario:
+          type: integer
+          nullable: true
+      required:
+      - animal
+      - data_coleta
+      - data_resultado_esperado
+      - empresa
+      - tipo
+    GeneroEnum:
+      enum:
+      - M
+      - F
+      type: string
+      description: |-
+        * `M` - Masculino
+        * `F` - Feminino
+    HistoricoClinico:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        data:
+          type: string
+          format: date
+        evento:
+          type: string
+        animal:
+          type: integer
+        empresa:
+          type: integer
+      required:
+      - animal
+      - data
+      - empresa
+      - evento
+      - id
+    HistoricoClinicoRequest:
+      type: object
+      properties:
+        data:
+          type: string
+          format: date
+        evento:
+          type: string
+          minLength: 1
+        animal:
+          type: integer
+        empresa:
+          type: integer
+      required:
+      - animal
+      - data
+      - empresa
+      - evento
+    LancamentoFinanceiro:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        tipo:
+          $ref: '#/components/schemas/TipoEnum'
+        valor:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        data:
+          type: string
+          format: date
+        descricao:
+          type: string
+        criado_em:
+          type: string
+          format: date-time
+          readOnly: true
+        atualizado_em:
+          type: string
+          format: date-time
+          readOnly: true
+        empresa:
+          type: integer
+          readOnly: true
+        usuario:
+          type: integer
+          readOnly: true
+        categoria:
+          type: integer
+      required:
+      - atualizado_em
+      - categoria
+      - criado_em
+      - data
+      - descricao
+      - empresa
+      - id
+      - tipo
+      - usuario
+      - valor
+    LancamentoFinanceiroRequest:
+      type: object
+      properties:
+        tipo:
+          $ref: '#/components/schemas/TipoEnum'
+        valor:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        data:
+          type: string
+          format: date
+        descricao:
+          type: string
+          minLength: 1
+        categoria:
+          type: integer
+      required:
+      - categoria
+      - data
+      - descricao
+      - tipo
+      - valor
+    NivelTreinamentoEnum:
+      enum:
+      - Basico
+      - Intermediario
+      - Avancado
+      type: string
+      description: |-
+        * `Basico` - Basico
+        * `Intermediario` - Intermediario
+        * `Avancado` - Avancado
+    NullEnum:
+      enum:
+      - null
+    PatchedAnimalRequest:
+      type: object
+      properties:
+        nome:
+          type: string
+          minLength: 1
+          maxLength: 100
+        data_nascimento:
+          type: string
+          format: date
+        genero:
+          $ref: '#/components/schemas/GeneroEnum'
+        raca:
+          type: string
+          minLength: 1
+          maxLength: 50
+        pelagem:
+          type: string
+          minLength: 1
+          maxLength: 50
+        foto:
+          type: string
+          format: binary
+          nullable: true
+        status_saude:
+          $ref: '#/components/schemas/StatusSaudeEnum'
+        peso:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          nullable: true
+        altura:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          nullable: true
+        observacoes_veterinarias:
+          type: string
+          nullable: true
+        status_treinamento:
+          $ref: '#/components/schemas/StatusTreinamentoEnum'
+        nivel_treinamento:
+          $ref: '#/components/schemas/NivelTreinamentoEnum'
+        tipo_treinamento:
+          type: string
+          minLength: 1
+          maxLength: 50
+        categoria:
+          type: string
+          minLength: 1
+          maxLength: 50
+        finalidade:
+          type: string
+          minLength: 1
+          maxLength: 50
+        resultados_competicoes:
+          type: string
+          nullable: true
+        nota_tecnica:
+          type: string
+          nullable: true
+        data_entrada:
+          type: string
+          format: date
+          nullable: true
+        data_saida:
+          type: string
+          format: date
+          nullable: true
+        observacoes:
+          type: string
+          nullable: true
+        imagem_extra:
+          type: string
+          format: binary
+          nullable: true
+        video:
+          type: string
+          format: binary
+          nullable: true
+        status:
+          $ref: '#/components/schemas/StatusEnum'
+        usuario_responsavel:
+          type: integer
+    PatchedCategoriaFinanceiraRequest:
+      type: object
+      properties:
+        nome:
+          type: string
+          minLength: 1
+          maxLength: 100
+        tipo:
+          $ref: '#/components/schemas/TipoEnum'
+    PatchedConsultaRequest:
+      type: object
+      properties:
+        data:
+          type: string
+          format: date
+        motivo:
+          type: string
+          minLength: 1
+          maxLength: 255
+        diagnostico:
+          type: string
+          minLength: 1
+        tratamento:
+          type: string
+        animal:
+          type: integer
+        empresa:
+          type: integer
+        veterinario:
+          type: integer
+          nullable: true
+    PatchedExameRequest:
+      type: object
+      properties:
+        tipo:
+          type: string
+          minLength: 1
+          maxLength: 100
+        data_coleta:
+          type: string
+          format: date
+        data_resultado_esperado:
+          type: string
+          format: date
+        resultado:
+          type: string
+          nullable: true
+        arquivo_resultado:
+          type: string
+          format: binary
+          nullable: true
+        animal:
+          type: integer
+        empresa:
+          type: integer
+        veterinario:
+          type: integer
+          nullable: true
+    PatchedHistoricoClinicoRequest:
+      type: object
+      properties:
+        data:
+          type: string
+          format: date
+        evento:
+          type: string
+          minLength: 1
+        animal:
+          type: integer
+        empresa:
+          type: integer
+    PatchedLancamentoFinanceiroRequest:
+      type: object
+      properties:
+        tipo:
+          $ref: '#/components/schemas/TipoEnum'
+        valor:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        data:
+          type: string
+          format: date
+        descricao:
+          type: string
+          minLength: 1
+        categoria:
+          type: integer
+    PatchedPrescricaoRequest:
+      type: object
+      properties:
+        data:
+          type: string
+          format: date
+        medicamento:
+          type: string
+          minLength: 1
+          maxLength: 100
+        dosagem:
+          type: string
+          minLength: 1
+          maxLength: 100
+        duracao:
+          type: string
+          minLength: 1
+          maxLength: 100
+        instrucoes:
+          type: string
+        animal:
+          type: integer
+        empresa:
+          type: integer
+        veterinario:
+          type: integer
+          nullable: true
+    PatchedProcedimentoRequest:
+      type: object
+      properties:
+        tipo:
+          type: string
+          minLength: 1
+          maxLength: 150
+        descricao:
+          type: string
+          minLength: 1
+          maxLength: 255
+        data:
+          type: string
+          format: date
+        observacoes:
+          type: string
+        animal:
+          type: integer
+        empresa:
+          type: integer
+        veterinario:
+          type: integer
+          nullable: true
+    PatchedVacinaRequest:
+      type: object
+      properties:
+        nome:
+          type: string
+          minLength: 1
+          maxLength: 100
+        data_aplicacao:
+          type: string
+          format: date
+        data_proxima_dose:
+          type: string
+          format: date
+          nullable: true
+        observacoes:
+          type: string
+        animal:
+          type: integer
+        empresa:
+          type: integer
+        veterinario:
+          type: integer
+    Prescricao:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        data:
+          type: string
+          format: date
+        medicamento:
+          type: string
+          maxLength: 100
+        dosagem:
+          type: string
+          maxLength: 100
+        duracao:
+          type: string
+          maxLength: 100
+        instrucoes:
+          type: string
+        animal:
+          type: integer
+        empresa:
+          type: integer
+        veterinario:
+          type: integer
+          nullable: true
+      required:
+      - animal
+      - data
+      - dosagem
+      - duracao
+      - empresa
+      - id
+      - medicamento
+    PrescricaoRequest:
+      type: object
+      properties:
+        data:
+          type: string
+          format: date
+        medicamento:
+          type: string
+          minLength: 1
+          maxLength: 100
+        dosagem:
+          type: string
+          minLength: 1
+          maxLength: 100
+        duracao:
+          type: string
+          minLength: 1
+          maxLength: 100
+        instrucoes:
+          type: string
+        animal:
+          type: integer
+        empresa:
+          type: integer
+        veterinario:
+          type: integer
+          nullable: true
+      required:
+      - animal
+      - data
+      - dosagem
+      - duracao
+      - empresa
+      - medicamento
+    Procedimento:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        tipo:
+          type: string
+          maxLength: 150
+        descricao:
+          type: string
+          maxLength: 255
+        data:
+          type: string
+          format: date
+        observacoes:
+          type: string
+        animal:
+          type: integer
+        empresa:
+          type: integer
+        veterinario:
+          type: integer
+          nullable: true
+      required:
+      - animal
+      - data
+      - descricao
+      - empresa
+      - id
+    ProcedimentoRequest:
+      type: object
+      properties:
+        tipo:
+          type: string
+          minLength: 1
+          maxLength: 150
+        descricao:
+          type: string
+          minLength: 1
+          maxLength: 255
+        data:
+          type: string
+          format: date
+        observacoes:
+          type: string
+        animal:
+          type: integer
+        empresa:
+          type: integer
+        veterinario:
+          type: integer
+          nullable: true
+      required:
+      - animal
+      - data
+      - descricao
+      - empresa
+    RegistrarUsuario:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        name:
+          type: string
+          maxLength: 255
+        tipo_usuario:
+          $ref: '#/components/schemas/TipoUsuarioEnum'
+      required:
+      - email
+      - name
+      - tipo_usuario
+    RegistrarUsuarioRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+          maxLength: 254
+        name:
+          type: string
+          minLength: 1
+          maxLength: 255
+        password:
+          type: string
+          writeOnly: true
+          minLength: 1
+        tipo_usuario:
+          $ref: '#/components/schemas/TipoUsuarioEnum'
+        empresa_id:
+          type: integer
+          writeOnly: true
+      required:
+      - email
+      - empresa_id
+      - name
+      - password
+      - tipo_usuario
+    RelatorioFinanceiro:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        mes:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        ano:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        conteudo:
+          type: string
+          readOnly: true
+        arquivo_pdf:
+          type: string
+          format: uri
+          readOnly: true
+        criado_em:
+          type: string
+          format: date-time
+          readOnly: true
+        empresa:
+          type: integer
+          readOnly: true
+      required:
+      - ano
+      - arquivo_pdf
+      - conteudo
+      - criado_em
+      - empresa
+      - id
+      - mes
+    RelatorioFinanceiroRequest:
+      type: object
+      properties:
+        mes:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        ano:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+      required:
+      - ano
+      - mes
+    StatusEnum:
+      enum:
+      - Ativo
+      - Inativo
+      - Obito
+      type: string
+      description: |-
+        * `Ativo` - Ativo
+        * `Inativo` - Inativo
+        * `Obito` - Obito
+    StatusSaudeEnum:
+      enum:
+      - Saudavel
+      - Doente
+      - Lesionado
+      type: string
+      description: |-
+        * `Saudavel` - Saudavel
+        * `Doente` - Doente
+        * `Lesionado` - Lesionado
+    StatusTreinamentoEnum:
+      enum:
+      - Treinado
+      - Em Treinamento
+      - Nao Treinado
+      type: string
+      description: |-
+        * `Treinado` - Treinado
+        * `Em Treinamento` - Em Treinamento
+        * `Nao Treinado` - Nao Treinado
+    TipoEnum:
+      enum:
+      - receita
+      - despesa
+      - investimento
+      type: string
+      description: |-
+        * `receita` - Receita
+        * `despesa` - Despesa
+        * `investimento` - Investimento
+    TipoEventoEnum:
+      enum:
+      - competicao
+      - veterinario
+      - manutencao
+      - retorno_matriz
+      - visita_tecnica
+      - outro
+      type: string
+      description: |-
+        * `competicao` - Competição
+        * `veterinario` - Procedimento Veterinário
+        * `manutencao` - Manutenção
+        * `retorno_matriz` - Retorno de Matriz
+        * `visita_tecnica` - Visita Técnica
+        * `outro` - Outro
+    TipoUsuarioEnum:
+      enum:
+      - gestor
+      - veterinario
+      - treinador
+      - caseiro
+      type: string
+      description: |-
+        * `gestor` - Gestor
+        * `veterinario` - Veterinário
+        * `treinador` - Treinador
+        * `caseiro` - Caseiro
+    TokenObtainPair:
+      type: object
+      properties:
+        access:
+          type: string
+          readOnly: true
+        refresh:
+          type: string
+          readOnly: true
+      required:
+      - access
+      - refresh
+    TokenObtainPairRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          writeOnly: true
+          minLength: 1
+        password:
+          type: string
+          writeOnly: true
+          minLength: 1
+      required:
+      - email
+      - password
+    TokenRefresh:
+      type: object
+      properties:
+        access:
+          type: string
+          readOnly: true
+        refresh:
+          type: string
+      required:
+      - access
+      - refresh
+    TokenRefreshRequest:
+      type: object
+      properties:
+        refresh:
+          type: string
+          minLength: 1
+      required:
+      - refresh
+    TokenVerifyRequest:
+      type: object
+      properties:
+        token:
+          type: string
+          writeOnly: true
+          minLength: 1
+      required:
+      - token
+    Vacina:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nome:
+          type: string
+          maxLength: 100
+        data_aplicacao:
+          type: string
+          format: date
+        data_proxima_dose:
+          type: string
+          format: date
+          nullable: true
+        observacoes:
+          type: string
+        animal:
+          type: integer
+        empresa:
+          type: integer
+        veterinario:
+          type: integer
+      required:
+      - animal
+      - data_aplicacao
+      - empresa
+      - id
+      - nome
+      - veterinario
+    VacinaRequest:
+      type: object
+      properties:
+        nome:
+          type: string
+          minLength: 1
+          maxLength: 100
+        data_aplicacao:
+          type: string
+          format: date
+        data_proxima_dose:
+          type: string
+          format: date
+          nullable: true
+        observacoes:
+          type: string
+        animal:
+          type: integer
+        empresa:
+          type: integer
+        veterinario:
+          type: integer
+      required:
+      - animal
+      - data_aplicacao
+      - empresa
+      - nome
+      - veterinario
+  securitySchemes:
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
