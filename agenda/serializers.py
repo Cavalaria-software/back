@@ -36,9 +36,10 @@ class EventoSerializer(serializers.ModelSerializer):
         fields = [
             'id', 'titulo', 'descricao', 'data_inicio', 'data_fim', 
             'tipo_evento', 'animal_relacionado', 'animal_relacionado_nome',
-            'criado_por_nome', 'data_criacao'
+            'criado_por_nome', 'data_criacao', 'hora_inicio', 'hora_fim',
+            'criado_por', 'empresa'
         ]
-        # O animal_relacionado será enviado como ID, mas retornado como nome e ID
         extra_kwargs = {
             'animal_relacionado': {'write_only': True, 'required': False, 'allow_null': True},
+            'empresa': {'read_only': True} 
         }
